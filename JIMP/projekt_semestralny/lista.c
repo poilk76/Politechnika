@@ -28,6 +28,15 @@ int dodaj_element_do_listy(lista_d *l, int w) {
 	return EXIT_SUCCESS;
 }
 
+void wypisz_liste(lista_d *l) {
+    for (int i = 0; i < l->liczba_elementow; i++) {
+        if (i > 0) {
+            printf(", ");
+        }
+        printf("%d", l->dane[i]);
+    }
+}
+
 void usun_liste(lista_d *l) {
 	free(l->dane);
 	l->dane = NULL;
