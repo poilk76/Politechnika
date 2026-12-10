@@ -3,7 +3,30 @@
 #include "skorowidz.h"
 #include "lista.h"
 
-void zainicjuj_skorowidz(int argc, char **argv, skorowidz *s);
+int zainicjuj_skorowidz(int argc, char **argv, skorowidz *s) {
+	
+	if (argc <= 2) {
+		fprintf(stderr,"Nie podano słów do wyszukania.\n");
+		return EXIT_FAILURE;
+	}
+
+	s->ile_slow = argc-2;
+	s->slowa = malloc(s->ile_slow*sizeof*s->slowa);
+	s->linie = malloc(s->ile_slow*sizeof*s->linie);
+	
+	if (s->slowa == NULL || s->linie == NULL) {
+		fprintf(stderr,"Nie udało się zainicjować pamięci.\n");
+		usun_skorowidz(s);
+		return EXIT_FAILURE;
+	}
+
+	for (int i = 2; i < argc; i++) {
+		s->slowa[i-2] = argv[i];
+		zainicjuj_liste(&s->linie[i - 2]);
+	}
+
+	return EXIT_SUCCESS;
+}
 int dodaj_pozycje_skorowidza(skorowidz *s, int i, int linia);
 void wypisz_skorowidz(skorowidz *s);
 void usun_skorowidz(skorowidz *s);
