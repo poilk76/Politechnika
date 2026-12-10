@@ -30,7 +30,7 @@ int dodaj_element_do_listy(lista_d *l, int w) {
 
 void usun_liste(lista_d *l) {
 	free(l->dane);
-	f->dane = NULL;
+	l->dane = NULL;
 	l->liczba_elementow = 0;
 	l->pojemnosc = 0;
 }
