@@ -6,7 +6,7 @@ typedef struct {
 	int pojemnosc;
 } lista_d;
 
-void zainicjuj_liste(lista_d *l);
+int zainicjuj_liste(lista_d *l);
 int dodaj_element_do_listy(lista_d *l, int w);
 void usun_liste(lista_d *l);
 
