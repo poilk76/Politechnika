@@ -5,7 +5,7 @@
 int zainicjuj_liste(lista_d *l) {
 	l->dane = malloc(sizeof(int));
 	if (l->dane == NULL) {
-		fprintf(stderr,"Nie udało się zainicjować tablicy.");
+		fprintf(stderr,"Nie udało się zainicjować tablicy.\n");
 		return EXIT_FAILURE;
 	}
 	l->liczba_elementow = 0;
@@ -13,7 +13,20 @@ int zainicjuj_liste(lista_d *l) {
 	return EXIT_SUCCESS;
 }
 
-void dodaj_element_do_listy(lista_d *l, int w);
+int dodaj_element_do_listy(lista_d *l, int w) {
+	if (l->liczba_elementow>=l->pojemnosc) {
+		int *tmp = realloc(l->dane,2*l->pojemnosc*sizeof(int));
+		if (tmp != NULL) {
+			fprintf(stderr,"Nie udało się zrealokować pamięci.\n");
+			return EXIT_FAILURE;
+		}
+		l->dane = tmp;
+		l->pojemnosc *= 2;
+	}
+	l->dane[l->liczba_elementow] = w;
+	l->liczba_elementow += 1;
+	return EXIT_SUCCESS;
+}
 
 void usun_liste(lista_d *l) {
 	free(l->dane);
