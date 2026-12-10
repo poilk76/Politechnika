@@ -1,2 +1,2 @@
 # Politechnika
-Programy na studia
+Programy na studia :)
