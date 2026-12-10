@@ -27,6 +27,13 @@ int zainicjuj_skorowidz(int argc, char **argv, skorowidz *s) {
 
 	return EXIT_SUCCESS;
 }
-int dodaj_pozycje_skorowidza(skorowidz *s, int i, int linia);
+int dodaj_pozycje_skorowidza(skorowidz *s, int i, int linia) {
+	if (i < 0 || s->ile_slow <= i) {
+		fprintf(stderr,"Skorowidz nie posiada indexu: %i",i);
+		return EXIT_FAILURE;
+	}
+	dodaj_element_do_listy(s->linie[i],linia);
+	return EXIT_SUCCESS;
+}
 void wypisz_skorowidz(skorowidz *s);
 void usun_skorowidz(skorowidz *s);
