@@ -49,4 +49,13 @@ void wypisz_skorowidz(skorowidz *s) {
     }
 }
 
-void usun_skorowidz(skorowidz *s);
+void usun_skorowidz(skorowidz *s) {
+    for (int i = 0; i < s->ile_slow; i++) {
+        usun_liste(&s->linie[i]);
+    }
+    free(s->linie);
+    free(s->slowa);
+    s->linie = NULL;
+    s->slowa = NULL;
+    s->ile_slow = 0;
+}
